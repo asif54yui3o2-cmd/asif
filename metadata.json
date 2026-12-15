@@ -1,0 +1,6 @@
+{
+  "name": "THE GRANDHAVEN — Luxury Hotel & Resort",
+  "description": "Five-star Coastal California hotel booking engine, guest self-service portal, 13-module hotel operations dashboard, and A4 / 80mm thermal invoice & receipt system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

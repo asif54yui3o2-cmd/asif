@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Balanced display headings to prevent orphan words */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Tabular numerals across financial tables and metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print Stylesheet — Isolated Theme-Independent A4 & 80mm Thermal Support */
+@media print {
+  /* Hide all navigation, sidebars, banners, and interactive controls */
+  .no-print,
+  header,
+  nav,
+  aside,
+  footer,
+  button,
+  [data-no-print="true"] {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+  }
+
+  /* Prevent invoice tables and totals from splitting awkwardly across pages */
+  .print-document-a4 table,
+  .print-document-a4 tr,
+  .print-document-a4 .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-document-thermal {
+    width: 72mm !important;
+    max-width: 72mm !important;
+    margin: 0 auto !important;
+    padding: 2mm !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+}
+
+/* Dynamic @page rules injected or toggled via root print-mode attribute */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html[data-print-format="thermal"] {
+    @page {
+      size: 80mm auto;
+      margin: 4mm;
+    }
+  }
+}
